@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA / SDET Master Tracker</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-1: #38bdf8; /* Cyan */
+            --accent-2: #818cf8; /* Indigo */
+            --accent-3: #34d399; /* Emerald */
+            --border: #334155;
+            --input-bg: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            padding-bottom: 100px;
+        }
+
+        /* Progress Bar Sticky Header */
+        .progress-container {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 100;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px -10px rgba(0,0,0,0.5);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: flex-end;
+        }
+
+        .progress-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .progress-stats {
+            color: var(--accent-3);
+            font-weight: bold;
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+
+        .progress-bar-bg {
+            background-color: var(--card-bg);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-1);
+            margin-right: 15px;
+            font-family: monospace;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-3);
+            margin-bottom: 10px;
+            display: block;
+            border-bottom: 1px dashed #334155;
+            padding-bottom: 4px;
+        }
+
+        /* Checkbox List Styling */
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            transition: color 0.2s;
+            display: block;
+            width: 100%;
+        }
+
+        /* STANDARD CHECKBOX STYLING - FIXED VISIBILITY */
+        input[type="checkbox"] {
+            transform: scale(1.3); /* Make them slightly bigger */
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: var(--accent-3); /* Makes the checkmark green when checked */
+            flex-shrink: 0;
+        }
+
+        input[type="checkbox"]:checked + label {
+            color: #556275;
+            text-decoration: line-through;
+        }
+
+        /* Notes Section */
+        .notes-container {
+            margin-top: 40px;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .notes-header {
+            font-size: 1.2rem;
+            color: var(--accent-2);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-2);
+        }
+
+        @media print {
+            .progress-container { display: none; }
+            body { background: white; color: black; }
+            .card { background: white; border: 1px solid #ccc; break-inside: avoid; box-shadow: none; }
+            .card-title, .card-number { color: black; }
+            textarea { border: 1px solid #ccc; background: white; color: black; }
+            label { color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-header">
+            <h1 class="progress-title">QA / SDET Master Tracker</h1>
+            <div class="progress-stats" id="progressStats">0%</div>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">01</span>
+                <span class="card-title">Software Engineering</span>
+            </div>
+            
+            <div class="section">
+                <span class="section-title">1.1 SDLC — IN DETAIL</span>
+                <ul>
+                    <li><input type="checkbox" id="c1-1"><label for="c1-1">Requirement sources (Business, Functional, Non-func)</label></li>
+                    <li><input type="checkbox" id="c1-2"><label for="c1-2">Requirement ambiguity handling</label></li>
+                    <li><input type="checkbox" id="c1-3"><label for="c1-3">Requirement change impact analysis</label></li>
+                    <li><input type="checkbox" id="c1-4"><label for="c1-4">Design levels (HLD / LLD)</label></li>
+                    <li><input type="checkbox" id="c1-5"><label for="c1-5">Dev/Test collaboration points</label></li>
+                    <li><input type="checkbox" id="c1-6"><label for="c1-6">Deployment strategies (conceptual)</label></li>
+                    <li><input type="checkbox" id="c1-7"><label for="c1-7">Maintenance & production support</label></li>
+                    <li><input type="checkbox" id="c1-8"><label for="c1-8">Versioning & releases</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">1.2 STLC — IN DETAIL</span>
+                <ul>
+                    <li><input type="checkbox" id="c1-9"><label for="c1-9">Test requirement analysis techniques</label></li>
+                    <li><input type="checkbox" id="c1-10"><label for="c1-10">Test strategy vs test plan</label></li>
+                    <li><input type="checkbox" id="c1-11"><label for="c1-11">Test estimation techniques</label></li>
+                    <li><input type="checkbox" id="c1-12"><label for="c1-12">Risk identification</label></li>
+                    <li><input type="checkbox" id="c1-13"><label for="c1-13">Test environment planning</label></li>
+                    <li><input type="checkbox" id="c1-14"><label for="c1-14">Test data strategy</label></li>
+                    <li><input type="checkbox" id="c1-15"><label for="c1-15">Entry & exit criteria</label></li>
+                    <li><input type="checkbox" id="c1-16"><label for="c1-16">Test execution tracking</label></li>
+                    <li><input type="checkbox" id="c1-17"><label for="c1-17">Defect metrics & Reports</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">1.3 Agile & Scrum</span>
+                <ul>
+                    <li><input type="checkbox" id="c1-18"><label for="c1-18">Agile principles applied to QA</label></li>
+                    <li><input type="checkbox" id="c1-19"><label for="c1-19">QA role in backlog grooming</label></li>
+                    <li><input type="checkbox" id="c1-20"><label for="c1-20">Acceptance criteria writing</label></li>
+                    <li><input type="checkbox" id="c1-21"><label for="c1-21">Story point estimation</label></li>
+                    <li><input type="checkbox" id="c1-22"><label for="c1-22">Shift-left / Shift-right / Continuous testing</label></li>
+                    <li><input type="checkbox" id="c1-23"><label for="c1-23">Agile anti-patterns</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">02</span>
+                <span class="card-title">Manual Testing</span>
+            </div>
+            <div class="section">
+                <span class="section-title">2.1 Testing Types</span>
+                <ul>
+                    <li><input type="checkbox" id="c2-1"><label for="c2-1">Functional (Positive, Negative, Edge cases)</label></li>
+                    <li><input type="checkbox" id="c2-2"><label for="c2-2">Non-functional (Performance, Usability, Accessibility)</label></li>
+                    <li><input type="checkbox" id="c2-3"><label for="c2-3">Regression strategy</label></li>
+                    <li><input type="checkbox" id="c2-4"><label for="c2-4">Smoke vs sanity differentiation</label></li>
+                    <li><input type="checkbox" id="c2-5"><label for="c2-5">Exploratory charters</label></li>
+                    <li><input type="checkbox" id="c2-6"><label for="c2-6">Ad-hoc testing risks</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">2.2 Test Design Techniques</span>
+                <ul>
+                    <li><input type="checkbox" id="c2-7"><label for="c2-7">Equivalence class identification</label></li>
+                    <li><input type="checkbox" id="c2-8"><label for="c2-8">Boundary combinations</label></li>
+                    <li><input type="checkbox" id="c2-9"><label for="c2-9">Decision table optimization</label></li>
+                    <li><input type="checkbox" id="c2-10"><label for="c2-10">State modeling</label></li>
+                    <li><input type="checkbox" id="c2-11"><label for="c2-11">Error guessing heuristics</label></li>
+                    <li><input type="checkbox" id="c2-12"><label for="c2-12">Pairwise testing (conceptual)</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">2.3 Test Artifacts</span>
+                <ul>
+                    <li><input type="checkbox" id="c2-13"><label for="c2-13">Test strategy & Test plan</label></li>
+                    <li><input type="checkbox" id="c2-14"><label for="c2-14">Scenario vs test case distinction</label></li>
+                    <li><input type="checkbox" id="c2-15"><label for="c2-15">Traceability matrix usage</label></li>
+                    <li><input type="checkbox" id="c2-16"><label for="c2-16">Test metrics & KPIs</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">2.4 Defect Management</span>
+                <ul>
+                    <li><input type="checkbox" id="c2-17"><label for="c2-17">Defect triage process</label></li>
+                    <li><input type="checkbox" id="c2-18"><label for="c2-18">Bug severity calibration & Priority</label></li>
+                    <li><input type="checkbox" id="c2-19"><label for="c2-19">Defect aging & Reopen analysis</label></li>
+                    <li><input type="checkbox" id="c2-20"><label for="c2-20">Production defect analysis</label></li>
+                    <li><input type="checkbox" id="c2-21"><label for="c2-21">Defect leakage measurement</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">03</span>
+                <span class="card-title">Web Fundamentals</span>
+            </div>
+            <div class="section">
+                <span class="section-title">3.1 Browser & Client Side</span>
+                <ul>
+                    <li><input type="checkbox" id="c3-1"><label for="c3-1">Browser architecture & Rendering</label></li>
+                    <li><input type="checkbox" id="c3-2"><label for="c3-2">DOM manipulation</label></li>
+                    <li><input type="checkbox" id="c3-3"><label for="c3-3">Event loop (conceptual)</label></li>
+                    <li><input type="checkbox" id="c3-4"><label for="c3-4">Client storage (Cookies, Local, Session)</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">3.2 HTTP / Networking</span>
+                <ul>
+                    <li><input type="checkbox" id="c3-5"><label for="c3-5">TCP vs HTTP (conceptual)</label></li>
+                    <li><input type="checkbox" id="c3-6"><label for="c3-6">HTTPS & SSL basics</label></li>
+                    <li><input type="checkbox" id="c3-7"><label for="c3-7">REST constraints & Idempotency</label></li>
+                    <li><input type="checkbox" id="c3-8"><label for="c3-8">Caching, Compression, Rate limiting</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">3.3 Security (QA View)</span>
+                <ul>
+                    <li><input type="checkbox" id="c3-9"><label for="c3-9">Authentication flows</label></li>
+                    <li><input type="checkbox" id="c3-10"><label for="c3-10">Authorization models</label></li>
+                    <li><input type="checkbox" id="c3-11"><label for="c3-11">Token lifecycle</label></li>
+                    <li><input type="checkbox" id="c3-12"><label for="c3-12">Common vulnerability patterns</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">04</span>
+                <span class="card-title">Programming (TS)</span>
+            </div>
+            <div class="section">
+                <span class="section-title">4.1 Language Internals</span>
+                <ul>
+                    <li><input type="checkbox" id="c4-1"><label for="c4-1">Execution context, Scope & Closures</label></li>
+                    <li><input type="checkbox" id="c4-2"><label for="c4-2">Call stack & async queue</label></li>
+                    <li><input type="checkbox" id="c4-3"><label for="c4-3">Type inference, Union & intersection</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">4.2 OO & Functional Mix</span>
+                <ul>
+                    <li><input type="checkbox" id="c4-4"><label for="c4-4">Classes vs functions</label></li>
+                    <li><input type="checkbox" id="c4-5"><label for="c4-5">Composition over inheritance</label></li>
+                    <li><input type="checkbox" id="c4-6"><label for="c4-6">Interfaces vs abstract classes</label></li>
+                    <li><input type="checkbox" id="c4-7"><label for="c4-7">Immutability (conceptual)</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">4.3 Engineering Practices</span>
+                <ul>
+                    <li><input type="checkbox" id="c4-8"><label for="c4-8">Error propagation & Logging</label></li>
+                    <li><input type="checkbox" id="c4-9"><label for="c4-9">Config management & Environments</label></li>
+                    <li><input type="checkbox" id="c4-10"><label for="c4-10">Code smells & Refactoring</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">05</span>
+                <span class="card-title">UI Automation</span>
+            </div>
+            <div class="section">
+                <span class="section-title">5.1 Playwright Internals</span>
+                <ul>
+                    <li><input type="checkbox" id="c5-1"><label for="c5-1">Browser/Page lifecycle & Context</label></li>
+                    <li><input type="checkbox" id="c5-2"><label for="c5-2">Locator strategies</label></li>
+                    <li><input type="checkbox" id="c5-3"><label for="c5-3">Auto-waiting mechanics</label></li>
+                    <li><input type="checkbox" id="c5-4"><label for="c5-4">Assertion behavior</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">5.2 Framework Architecture</span>
+                <ul>
+                    <li><input type="checkbox" id="c5-5"><label for="c5-5">Folder structure & Base test layers</label></li>
+                    <li><input type="checkbox" id="c5-6"><label for="c5-6">Page object responsibilities</label></li>
+                    <li><input type="checkbox" id="c5-7"><label for="c5-7">Utility vs helper distinction</label></li>
+                    <li><input type="checkbox" id="c5-8"><label for="c5-8">Configuration & Secrets handling</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">5.3 Stability & Reliability</span>
+                <ul>
+                    <li><input type="checkbox" id="c5-9"><label for="c5-9">Synchronization issues</label></li>
+                    <li><input type="checkbox" id="c5-10"><label for="c5-10">Flaky locator analysis</label></li>
+                    <li><input type="checkbox" id="c5-11"><label for="c5-11">Retry & Screenshot strategy</label></li>
+                    <li><input type="checkbox" id="c5-12"><label for="c5-12">Failure diagnostics</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">06</span>
+                <span class="card-title">API Testing</span>
+            </div>
+            <div class="section">
+                <span class="section-title">6.1 API Design Awareness</span>
+                <ul>
+                    <li><input type="checkbox" id="c6-1"><label for="c6-1">Resource modeling & Endpoint versioning</label></li>
+                    <li><input type="checkbox" id="c6-2"><label for="c6-2">Request/Response contracts & Validation</label></li>
+                    <li><input type="checkbox" id="c6-3"><label for="c6-3">Error response standards</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">6.2 API Test Strategy</span>
+                <ul>
+                    <li><input type="checkbox" id="c6-4"><label for="c6-4">Positive vs negative coverage</label></li>
+                    <li><input type="checkbox" id="c6-5"><label for="c6-5">Boundary testing</label></li>
+                    <li><input type="checkbox" id="c6-6"><label for="c6-6">Auth/AuthZ & Rate limit testing</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">6.3 Automation Engineering</span>
+                <ul>
+                    <li><input type="checkbox" id="c6-7"><label for="c6-7">API client abstraction</label></li>
+                    <li><input type="checkbox" id="c6-8"><label for="c6-8">Token reuse & Chained requests</label></li>
+                    <li><input type="checkbox" id="c6-9"><label for="c6-9">API + DB / API + UI validation</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">07</span>
+                <span class="card-title">Database Testing</span>
+            </div>
+            <div class="section">
+                <span class="section-title">7.1 SQL — PRACTICAL</span>
+                <ul>
+                    <li><input type="checkbox" id="c7-1"><label for="c7-1">Filtering strategies</label></li>
+                    <li><input type="checkbox" id="c7-2"><label for="c7-2">Joins for validation</label></li>
+                    <li><input type="checkbox" id="c7-3"><label for="c7-3">Aggregations & Consistency checks</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">7.2 Data Strategy</span>
+                <ul>
+                    <li><input type="checkbox" id="c7-4"><label for="c7-4">Test data creation</label></li>
+                    <li><input type="checkbox" id="c7-5"><label for="c7-5">Test data isolation & Cleanup</label></li>
+                    <li><input type="checkbox" id="c7-6"><label for="c7-6">Production data risks</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">08</span>
+                <span class="card-title">Version Control</span>
+            </div>
+            <div class="section">
+                <span class="section-title">8.1 Git — BEYOND BASICS</span>
+                <ul>
+                    <li><input type="checkbox" id="c8-1"><label for="c8-1">Commit hygiene & Branch naming</label></li>
+                    <li><input type="checkbox" id="c8-2"><label for="c8-2">Merge vs rebase concepts</label></li>
+                    <li><input type="checkbox" id="c8-3"><label for="c8-3">Conflict resolution mindset</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">8.2 Collaboration</span>
+                <ul>
+                    <li><input type="checkbox" id="c8-4"><label for="c8-4">Code review best practices</label></li>
+                    <li><input type="checkbox" id="c8-5"><label for="c8-5">PR description standards</label></li>
+                    <li><input type="checkbox" id="c8-6"><label for="c8-6">Review feedback handling</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">09</span>
+                <span class="card-title">Test Management</span>
+            </div>
+            <div class="section">
+                <span class="section-title">9.1 JIRA — OPERATIONAL</span>
+                <ul>
+                    <li><input type="checkbox" id="c9-1"><label for="c9-1">Workflow customization awareness</label></li>
+                    <li><input type="checkbox" id="c9-2"><label for="c9-2">Bug templates & Evidence standards</label></li>
+                    <li><input type="checkbox" id="c9-3"><label for="c9-3">Priority misuse risks</label></li>
+                    <li><input type="checkbox" id="c9-4"><label for="c9-4">Traceability linking</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">9.2 Reporting & Metrics</span>
+                <ul>
+                    <li><input type="checkbox" id="c9-5"><label for="c9-5">Test coverage metrics</label></li>
+                    <li><input type="checkbox" id="c9-6"><label for="c9-6">Defect density & Escape rate</label></li>
+                    <li><input type="checkbox" id="c9-7"><label for="c9-7">Automation ROI metrics</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">10</span>
+                <span class="card-title">CI / CD</span>
+            </div>
+            <div class="section">
+                <span class="section-title">10.1 CI Design</span>
+                <ul>
+                    <li><input type="checkbox" id="c10-1"><label for="c10-1">Pipeline stages & Trigger strategies</label></li>
+                    <li><input type="checkbox" id="c10-2"><label for="c10-2">Parallelism & Failure gates</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">10.2 Test in Pipeline</span>
+                <ul>
+                    <li><input type="checkbox" id="c10-3"><label for="c10-3">Smoke vs regression split</label></li>
+                    <li><input type="checkbox" id="c10-4"><label for="c10-4">Environment-based execution</label></li>
+                    <li><input type="checkbox" id="c10-5"><label for="c10-5">Report publishing & Notifications</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">11</span>
+                <span class="card-title">Architecture</span>
+            </div>
+            <div class="section">
+                <span class="section-title">11.1 Test Pyramid</span>
+                <ul>
+                    <li><input type="checkbox" id="c11-1"><label for="c11-1">When UI tests are justified</label></li>
+                    <li><input type="checkbox" id="c11-2"><label for="c11-2">API-heavy strategies</label></li>
+                    <li><input type="checkbox" id="c11-3"><label for="c11-3">Cost vs speed analysis</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">11.2 Framework Evolution</span>
+                <ul>
+                    <li><input type="checkbox" id="c11-4"><label for="c11-4">Scaling teams & Framework ownership</label></li>
+                    <li><input type="checkbox" id="c11-5"><label for="c11-5">Maintenance cost control</label></li>
+                    <li><input type="checkbox" id="c11-6"><label for="c11-6">Tool migration strategy</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">11.3 Risk-Based Testing</span>
+                <ul>
+                    <li><input type="checkbox" id="c11-7"><label for="c11-7">Risk identification & Scoring</label></li>
+                    <li><input type="checkbox" id="c11-8"><label for="c11-8">Test prioritization & Release decisions</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">12</span>
+                <span class="card-title">Elite QA</span>
+            </div>
+            <div class="section">
+                <span class="section-title">12.1 Quality Strategy</span>
+                <ul>
+                    <li><input type="checkbox" id="c12-1"><label for="c12-1">Quality vision & Quality gates</label></li>
+                    <li><input type="checkbox" id="c12-2"><label for="c12-2">Release confidence modeling</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">12.2 People & Process</span>
+                <ul>
+                    <li><input type="checkbox" id="c12-3"><label for="c12-3">Mentoring & Standards definition</label></li>
+                    <li><input type="checkbox" id="c12-4"><label for="c12-4">QA culture building & Dev collab</label></li>
+                </ul>
+            </div>
+            <div class="section">
+                <span class="section-title">12.3 Business Alignment</span>
+                <ul>
+                    <li><input type="checkbox" id="c12-5"><label for="c12-5">Customer impact focus</label></li>
+                    <li><input type="checkbox" id="c12-6"><label for="c12-6">Cost of quality & ROI of testing</label></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="notes-container">
+        <div class="notes-header">My Study Notes</div>
+        <textarea id="userNotes" placeholder="Type your notes here... they will be saved automatically."></textarea>
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressBar = document.getElementById('progressBar');
+        const progressStats = document.getElementById('progressStats');
+        const userNotes = document.getElementById('userNotes');
+        const STORAGE_KEY = 'sdet_tracker_v1';
+        const NOTES_KEY = 'sdet_tracker_notes';
+
+        // Load saved state
+        function loadState() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            const savedNotes = localStorage.getItem(NOTES_KEY) || '';
+            
+            checkboxes.forEach(chk => {
+                if (saved[chk.id]) {
+                    chk.checked = true;
+                }
+            });
+
+            userNotes.value = savedNotes;
+            updateProgress();
+        }
+
+        // Save state
+        function saveState() {
+            const state = {};
+            checkboxes.forEach(chk => {
+                state[chk.id] = chk.checked;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateProgress();
+        }
+
+        // Save Notes
+        function saveNotes() {
+            localStorage.setItem(NOTES_KEY, userNotes.value);
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            
+            progressBar.style.width = percentage + '%';
+            progressStats.textContent = percentage + '%';
+        }
+
+        // Event Listeners
+        checkboxes.forEach(chk => {
+            chk.addEventListener('change', saveState);
+        });
+
+        userNotes.addEventListener('input', saveNotes);
+
+        // Initialize
+        loadState();
+    </script>
+</body>
+</html>
