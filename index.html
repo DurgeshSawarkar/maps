@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QA / SDET Master Tracker</title>
+    <title>SDET</title>
     <style>
         :root {
             --bg-color: #0f172a;
@@ -220,7 +220,7 @@
 
     <div class="progress-container">
         <div class="progress-header">
-            <h1 class="progress-title">QA / SDET Master Tracker</h1>
+            <h1 class="progress-title">SDET Master Tracker</h1>
             <div class="progress-stats" id="progressStats">0%</div>
         </div>
         <div class="progress-bar-bg">
@@ -580,7 +580,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="card-number">12</span>
-                <span class="card-title">Elite QA</span>
+                <span class="card-title">QA</span>
             </div>
             <div class="section">
                 <span class="section-title">12.1 Quality Strategy</span>
@@ -608,41 +608,187 @@
     </div>
 
     <div class="notes-container">
-        <div class="notes-header">My Study Notes</div>
+        <div class="notes-header">Terminal (JSON Format only)</div>
         <textarea id="userNotes" placeholder="Type your notes here... they will be saved automatically."></textarea>
     </div>
 
+    <div class="progress-container" style="margin-top:60px;">
+        <div class="progress-header">
+            <h1 class="progress-title">Learning Phases Tracker</h1>
+            <div class="progress-stats" id="phaseProgressStats">0%</div>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="phaseProgressBar"></div>
+        </div>
+    </div>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P1</span>
+                <span class="card-title">QA Foundation</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p1-1"><label for="p1-1">Manual Testing fundamentals</label></li>
+                <li><input type="checkbox" id="p1-2"><label for="p1-2">STLC & Test lifecycle</label></li>
+                <li><input type="checkbox" id="p1-3"><label for="p1-3">Test design techniques</label></li>
+                <li><input type="checkbox" id="p1-4"><label for="p1-4">Bug lifecycle & Priority</label></li>
+                <li><input type="checkbox" id="p1-5"><label for="p1-5">JIRA bug reporting</label></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P2</span>
+                <span class="card-title">System Understanding</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p2-1"><label for="p2-1">SDLC & Agile basics</label></li>
+                <li><input type="checkbox" id="p2-2"><label for="p2-2">Client–Server model</label></li>
+                <li><input type="checkbox" id="p2-3"><label for="p2-3">HTTP methods & status codes</label></li>
+                <li><input type="checkbox" id="p2-4"><label for="p2-4">Cookies, sessions, storage</label></li>
+                <li><input type="checkbox" id="p2-5"><label for="p2-5">Basic security awareness</label></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P3</span>
+                <span class="card-title">Engineering Basics</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p3-1"><label for="p3-1">Git & GitHub workflow</label></li>
+                <li><input type="checkbox" id="p3-2"><label for="p3-2">TypeScript fundamentals</label></li>
+                <li><input type="checkbox" id="p3-3"><label for="p3-3">Async / await usage</label></li>
+                <li><input type="checkbox" id="p3-4"><label for="p3-4">Clean code principles</label></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P4</span>
+                <span class="card-title">UI Automation Core</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p4-1"><label for="p4-1">Playwright setup & basics</label></li>
+                <li><input type="checkbox" id="p4-2"><label for="p4-2">Page Object Model</label></li>
+                <li><input type="checkbox" id="p4-3"><label for="p4-3">Stable locator strategies</label></li>
+                <li><input type="checkbox" id="p4-4"><label for="p4-4">Assertions & reporting</label></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P5</span>
+                <span class="card-title">Backend & Data Confidence</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p5-1"><label for="p5-1">API fundamentals</label></li>
+                <li><input type="checkbox" id="p5-2"><label for="p5-2">API automation</label></li>
+                <li><input type="checkbox" id="p5-3"><label for="p5-3">SQL basics</label></li>
+                <li><input type="checkbox" id="p5-4"><label for="p5-4">DB validation</label></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P6</span>
+                <span class="card-title">Pipeline & Scale</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p6-1"><label for="p6-1">CI/CD concepts</label></li>
+                <li><input type="checkbox" id="p6-2"><label for="p6-2">Tests in pipeline</label></li>
+                <li><input type="checkbox" id="p6-3"><label for="p6-3">Environment handling</label></li>
+                <li><input type="checkbox" id="p6-4"><label for="p6-4">Automation ROI</label></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-number">P7</span>
+                <span class="card-title">Architect & QA</span>
+            </div>
+            <ul>
+                <li><input type="checkbox" id="p7-1"><label for="p7-1">Test pyramid strategy</label></li>
+                <li><input type="checkbox" id="p7-2"><label for="p7-2">Risk-based testing</label></li>
+                <li><input type="checkbox" id="p7-3"><label for="p7-3">Framework evolution</label></li>
+                <li><input type="checkbox" id="p7-4"><label for="p7-4">Quality leadership</label></li>
+            </ul>
+        </div>
+
+    </div>
+
+    
     <script>
-        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-        const progressBar = document.getElementById('progressBar');
-        const progressStats = document.getElementById('progressStats');
+        // --- SELECTORS ---
+        // We select checkboxes separately based on their ID patterns
+        const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+        const masterCheckboxes = document.querySelectorAll('input[id^="c"]'); // Selects IDs starting with 'c'
+        const phaseCheckboxes = document.querySelectorAll('input[id^="p"]');  // Selects IDs starting with 'p'
+
+        // Master Tracker DOM elements
+        const masterBar = document.getElementById('progressBar');
+        const masterStats = document.getElementById('progressStats');
+
+        // Phase Tracker DOM elements
+        const phaseBar = document.getElementById('phaseProgressBar');
+        const phaseStats = document.getElementById('phaseProgressStats');
+
         const userNotes = document.getElementById('userNotes');
         const STORAGE_KEY = 'sdet_tracker_v1';
         const NOTES_KEY = 'sdet_tracker_notes';
+
+        // --- FUNCTIONS ---
+
+        // Generic function to calculate and update a specific progress bar
+        function updateSpecificProgress(checkboxList, barElement, statsElement) {
+            const total = checkboxList.length;
+            let checkedCount = 0;
+            
+            checkboxList.forEach(box => {
+                if (box.checked) checkedCount++;
+            });
+
+            const percentage = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+            
+            barElement.style.width = percentage + '%';
+            statsElement.textContent = percentage + '%';
+        }
+
+        // Wrapper to update both trackers independently
+        function updateAllProgress() {
+            updateSpecificProgress(masterCheckboxes, masterBar, masterStats);
+            updateSpecificProgress(phaseCheckboxes, phaseBar, phaseStats);
+        }
 
         // Load saved state
         function loadState() {
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
             const savedNotes = localStorage.getItem(NOTES_KEY) || '';
             
-            checkboxes.forEach(chk => {
+            // Loop through all checkboxes on the page to set checked state
+            allCheckboxes.forEach(chk => {
                 if (saved[chk.id]) {
                     chk.checked = true;
                 }
             });
 
             userNotes.value = savedNotes;
-            updateProgress();
+            updateAllProgress(); // Calculate visuals after loading
         }
 
         // Save state
         function saveState() {
             const state = {};
-            checkboxes.forEach(chk => {
+            // We save all checkboxes into one object for simplicity
+            allCheckboxes.forEach(chk => {
                 state[chk.id] = chk.checked;
             });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            updateProgress();
+            
+            // Recalculate visuals
+            updateAllProgress();
         }
 
         // Save Notes
@@ -650,24 +796,14 @@
             localStorage.setItem(NOTES_KEY, userNotes.value);
         }
 
-        // Update Progress Bar
-        function updateProgress() {
-            const total = checkboxes.length;
-            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
-            const percentage = Math.round((checked / total) * 100);
-            
-            progressBar.style.width = percentage + '%';
-            progressStats.textContent = percentage + '%';
-        }
-
-        // Event Listeners
-        checkboxes.forEach(chk => {
+        // --- EVENT LISTENERS ---
+        allCheckboxes.forEach(chk => {
             chk.addEventListener('change', saveState);
         });
 
         userNotes.addEventListener('input', saveNotes);
 
-        // Initialize
+        // --- INITIALIZE ---
         loadState();
     </script>
 </body>
